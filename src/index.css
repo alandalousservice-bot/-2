@@ -1,0 +1,296 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cairo", "Tajawal", sans-serif;
+  --font-sans: "Tajawal", "Cairo", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: "Tajawal", "Cairo", sans-serif;
+    background-color: #eef3f8;
+    color: #0f172a;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: "Cairo", "Tajawal", sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom A4 paper preview sheets */
+.sheet-portrait {
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #0f172a;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.sheet-landscape {
+  width: 297mm;
+  height: 210mm;
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff;
+  color: #0f172a;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --theme-p-start: #1b72c9;
+  --theme-p-end: #06316b;
+  --theme-p-mid: #11529b;
+  --theme-p-bright: #4d91d5;
+  --theme-p-deep: #052551;
+  --theme-p-border: #0c4383;
+  --theme-p-border-soft: #105096;
+  --theme-p-border-bold: #06316b;
+  --grid-line-w: 0.35mm;
+  --grid-div-w: 0.55mm;
+  --grid-outer-w: 0.65mm;
+  --theme-p-rim: #9fc4ea;
+  --theme-p-ink: #082b5a;
+  --theme-p-soft: #e8f1fa;
+  --theme-p-soft-alt: #f4f8fc;
+  --theme-p-badge: #dbe9f7;
+  --theme-p-zebra: #dfecf8;
+  --theme-p-zebra-soft: #eef5fb;
+  --theme-p-shadow: rgba(6, 49, 107, 0.28);
+  --theme-p-shadow-soft: rgba(27, 114, 201, 0.14);
+  --theme-p-grad: linear-gradient(180deg, #4d91d5 0%, #1b72c9 100%);
+  --theme-p-grad-deep: linear-gradient(180deg, #1b72c9 0%, #06316b 100%);
+  --theme-p-grad-h: linear-gradient(90deg, #1b72c9 0%, #11529b 55%, #06316b 100%);
+  --theme-p-banner: linear-gradient(180deg, #1b72c9 0%, #11529b 52%, #06316b 100%);
+  --theme-p-title: linear-gradient(180deg, #1b72c9 0%, #06316b 58%, #052551 100%);
+  --theme-p-badge-grad: linear-gradient(145deg, #4d91d5 0%, #06316b 100%);
+
+  --theme-s-start: #ffae19;
+  --theme-s-end: #ea580c;
+  --theme-s-mid: #f58313;
+  --theme-s-bright: #ffb93a;
+  --theme-s-deep: #bb460a;
+  --theme-s-border: #f07010;
+  --theme-s-ink: #9f4010;
+  --theme-s-soft: #fdefe7;
+  --theme-s-soft-alt: #fef8f4;
+  --theme-s-badge: #fce4d8;
+  --theme-s-shadow: rgba(234, 88, 12, 0.26);
+  --theme-s-grad: linear-gradient(180deg, #ffae19 0%, #ea580c 100%);
+  --theme-s-grad-h: linear-gradient(90deg, #ffae19 0%, #f58313 55%, #bb460a 100%);
+  --theme-s-title: linear-gradient(180deg, #ffae19 0%, #f58313 46%, #bb460a 100%);
+  --theme-s-badge-grad: linear-gradient(145deg, #ffb93a 0%, #bb460a 100%);
+
+  --theme-t-start: #46a0e4;
+  --theme-t-end: #385381;
+  --theme-t-deep: #2c4165;
+  --theme-t-soft: #edf5fc;
+  --theme-t-grad-h: linear-gradient(90deg, #46a0e4 0%, #385381 55%, #2c4165 100%);
+  --theme-t-badge-grad: linear-gradient(145deg, #46a0e4 0%, #2c4165 100%);
+}
+
+/* Subtle glossy cover & legend typography effects powered by active color theme */
+.cover-title-navy {
+  font-family: "Cairo", sans-serif;
+  font-weight: 900;
+  background: var(--theme-p-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(255, 255, 255, 0.92)) drop-shadow(0 7px 14px var(--theme-p-shadow));
+}
+
+.cover-title-orange {
+  font-family: "Cairo", sans-serif;
+  font-weight: 900;
+  background: var(--theme-s-title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 0 rgba(255, 255, 255, 0.95)) drop-shadow(0 7px 14px var(--theme-s-shadow));
+}
+
+.banner-navy-3d {
+  background: var(--theme-p-banner);
+  box-shadow: 0 6px 14px var(--theme-p-shadow), inset 0 2px 0 rgba(255, 255, 255, 0.28);
+}
+
+.season-pill-3d {
+  background: var(--theme-p-grad-deep);
+  box-shadow: 0 5px 12px var(--theme-p-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.grid-header-blue {
+  background: var(--theme-p-grad);
+}
+
+.grid-header-orange {
+  background: var(--theme-s-grad);
+}
+
+.grid-header-navy {
+  background: var(--theme-p-grad-deep);
+}
+
+/* Attendance & assessment grid row striping & exact box math */
+/* Using separate + border-spacing: 0 prevents Chromium Print/PDF subpixel border dropout & uneven line weights */
+.attendance-table {
+  width: 100%;
+  height: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.attendance-table th,
+.attendance-table td {
+  box-sizing: border-box;
+  background-clip: padding-box;
+}
+
+@media print {
+  input::placeholder,
+  textarea::placeholder {
+    color: transparent !important;
+  }
+}
+
+.attendance-table tr:nth-child(even) td.student-name-cell,
+.attendance-table tr:nth-child(even) td.student-num-cell {
+  background-color: var(--theme-p-zebra);
+}
+
+.attendance-table tr:nth-child(odd) td.student-name-cell,
+.attendance-table tr:nth-child(odd) td.student-num-cell {
+  background-color: #ffffff;
+}
+
+.attendance-table tr:nth-child(even) td.session-cell {
+  background-color: var(--theme-p-zebra-soft);
+}
+
+.attendance-table tr:nth-child(odd) td.session-cell {
+  background-color: #ffffff;
+}
+
+/* Hide scrollbars nicely in preview stage if desired while keeping usable */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Print Styles — supports mixed A4 Portrait & A4 Landscape via CSS named pages */
+@page {
+  margin: 0;
+}
+
+@page a4-portrait {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@page a4-landscape {
+  size: A4 landscape;
+  margin: 0;
+}
+
+@media print {
+  html, body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .attendance-table {
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+  }
+
+  .attendance-table th,
+  .attendance-table td {
+    overflow: visible !important;
+    background-clip: padding-box !important;
+  }
+
+  .attendance-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-portrait {
+    page: a4-portrait;
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden !important;
+    box-shadow: none !important;
+  }
+
+  .print-page-landscape {
+    page: a4-landscape;
+    width: 297mm !important;
+    height: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    overflow: hidden !important;
+    box-shadow: none !important;
+  }
+
+  .print-page-portrait:last-child,
+  .print-page-landscape:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
+.print-only-container {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
